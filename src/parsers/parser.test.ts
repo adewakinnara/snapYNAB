@@ -1,0 +1,52 @@
+import { describe, expect, it } from 'vitest';
+import { detectBank, parseStatementText } from '.';
+
+describe('bank parser registry', () => {
+  it('detects DBS digibank statements', () => {
+    const parser = detectBank('digibank by DBS Transaction History');
+    expect(parser?.bank).toBe('DBS');
+  });
+
+  it('detects UOB TMRW statements', () => {
+    const parser = detectBank('TMRW Account Statement United Overseas Bank');
+    expect(parser?.bank).toBe('UOB');
+  });
+
+  it('parses debit and credit columns into the standard transaction format', () => {
+    const result = parseStatementText(`
+      BCA Mutasi Rekening
+      01/07/2026 Salary - 15000000 15000000
+      02/07/2026 Shopee 350000 - 14650000
+    `);
+
+    expect(result.bank).toBe('BCA');
+    expect(result.transactions).toEqual([
+      expect.objectContaining({ date: '01/07/2026', description: 'Salary', incoming: 15000000, outgoing: null }),
+      expect.objectContaining({ date: '02/07/2026', description: 'Shopee', incoming: null, outgoing: 350000 })
+    ]);
+  });
+
+  it('parses DBS card statement OCR layout with short dates and CR suffix', () => {
+    const result = parseStatementText(`
+      TANGGAL TRANSAKSI TANGGAL PENAGIHAN URAIAN TRANSAKSI ANDA JUMLAH
+      Transaction Date Posting Date Your Transaction Details Amount
+      07/02 07/02 digibank Payment Rp. 2,279, 724CR
+      07/02 07/03 BYD HARMONI BEKAST BEKAST ID Rp. 30,000,000
+      07/02 07/03 SHOBEE JAKSEL ID Rp. 130,731
+      07/17 07/17 ANTHROPIC* CLAUDE SUB ANTHROPIC.COM CA Rp. 376,516
+      07/17/26 20.00 USD US @18,525.80
+      07/16 07/20 SHOPEE JAKSEL ID Rp. 243,500
+      07/18 07/20 SHOPEE JAKSEL ID Rp. 141,251
+      PT. BANK DBS INDONESIA
+    `);
+
+    expect(result.bank).toBe('DBS');
+    expect(result.transactions).toHaveLength(6);
+    expect(result.transactions[0]).toEqual(
+      expect.objectContaining({ date: '02/07/2026', description: 'digibank Payment', incoming: 2279724, outgoing: null })
+    );
+    expect(result.transactions[1]).toEqual(
+      expect.objectContaining({ date: '02/07/2026', description: 'BYD HARMONI BEKAST BEKAST ID', incoming: null, outgoing: 30000000 })
+    );
+  });
+});
