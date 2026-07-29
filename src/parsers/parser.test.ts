@@ -49,4 +49,32 @@ describe('bank parser registry', () => {
       expect.objectContaining({ date: '02/07/2026', description: 'BYD HARMONI BEKAST BEKAST ID', incoming: null, outgoing: 30000000 })
     );
   });
+
+  it('detects SeaBank statements', () => {
+    const parser = detectBank('SeaBank Mutasi Transaksi');
+    expect(parser?.bank).toBe('SeaBank');
+  });
+
+  it('parses SeaBank app transaction-history OCR layout (description/type+amount/date blocks)', () => {
+    const result = parseStatementText(`
+      SeaBank
+      (5) Adjustment +Rp 5
+      07 Jul 2026, 03:31
+      Aldimeola Dewakinnara.A.P
+      2) Transfer Rp 172.200
+      05 Jul 2026, 23:44
+      SpayLater
+      Payment -Rp 990.040
+      05 Jul 2026, 23:19
+    `);
+
+    expect(result.bank).toBe('SeaBank');
+    expect(result.transactions).toEqual([
+      expect.objectContaining({ date: '07/07/2026', description: 'SeaBank', incoming: 5, outgoing: null }),
+      expect.objectContaining({ date: '05/07/2026', description: 'Aldimeola Dewakinnara.A.P', incoming: null, outgoing: 172200 }),
+      expect.objectContaining({ date: '05/07/2026', description: 'SpayLater', incoming: null, outgoing: 990040 })
+    ]);
+    expect(result.issues).toHaveLength(1);
+    expect(result.issues[0].message).toMatch(/assumed outgoing/);
+  });
 });
