@@ -23,30 +23,28 @@ export function App() {
         )}
         <UploadArea onFiles={parseFiles} isParsing={isParsing} />
         <footer className="mt-auto bg-surface-container-lowest">
-          <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-space-xs px-space-lg py-space-md">
-            <div className="font-label-md text-label-md text-on-surface-variant">
+          <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-space-xs px-space-lg py-space-md md:flex-row md:justify-between">
+            <a
+              href="https://karunaworks.id"
+              target="_blank"
+              rel="noreferrer"
+              className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
+            >
+              made with ❤️ by karunaworks.id
+            </a>
+            <span className="font-label-md text-label-md text-on-surface-variant">
               © 2026 snapYNAB. Not affiliated with{' '}
               <a href="https://www.ynab.com/" target="_blank" rel="noreferrer" className="hover:text-primary">
                 You Need A Budget
               </a>
               .
-            </div>
-            <div className="flex w-full flex-col items-center justify-between gap-space-xs md:flex-row">
-              <a
-                href="https://karunaworks.id"
-                target="_blank"
-                rel="noreferrer"
-                className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
-              >
-                made with ❤️ by karunaworks.id
-              </a>
-              <a
-                href="mailto:hello@karunaworks.id"
-                className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
-              >
-                contact: hello@karunaworks.id
-              </a>
-            </div>
+            </span>
+            <a
+              href="mailto:hello@karunaworks.id"
+              className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
+            >
+              contact: hello@karunaworks.id
+            </a>
           </div>
         </footer>
       </div>
@@ -67,7 +65,7 @@ export function App() {
           <div className="flex flex-1 items-center justify-center p-space-lg">
             <div className="w-full max-w-lg rounded-xl border border-outline-variant bg-surface-container p-space-lg text-center">
               <div className="mb-space-sm font-headline-md text-headline-md text-on-surface">Processing...</div>
-              <p className="mb-space-md font-body-md text-body-md text-on-surface-variant">Parsing your uploaded transaction image.</p>
+              <p className="mb-space-md font-body-md text-body-md text-on-surface-variant">Parsing your uploaded bank statement.</p>
               <div className="h-2 w-full rounded-full bg-surface-container-highest">
                 <div className="h-2 rounded-full bg-primary transition-all" style={{ width: `${progress}%` }} />
               </div>
@@ -78,7 +76,15 @@ export function App() {
         ) : (
           <CompletionScreen transactions={transactions} onReset={reset} />
         )}
-        <footer className="flex w-full flex-col items-center gap-space-xs border-t border-outline-variant/30 bg-surface-container-lowest px-space-lg py-space-md">
+        <footer className="flex w-full flex-col items-center gap-space-xs border-t border-outline-variant/30 bg-surface-container-lowest px-space-lg py-space-md md:flex-row md:justify-between">
+          <a
+            href="https://karunaworks.id"
+            target="_blank"
+            rel="noreferrer"
+            className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
+          >
+            made with ❤️ by karunaworks.id
+          </a>
           <span className="font-label-md text-label-md text-on-surface-variant">
             © 2026 snapYNAB. Not affiliated with{' '}
             <a href="https://www.ynab.com/" target="_blank" rel="noreferrer" className="hover:text-primary">
@@ -86,22 +92,12 @@ export function App() {
             </a>
             .
           </span>
-          <div className="flex w-full flex-col items-center justify-between gap-space-xs md:flex-row">
-            <a
-              href="https://karunaworks.id"
-              target="_blank"
-              rel="noreferrer"
-              className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
-            >
-              made with ❤️ by karunaworks.id
-            </a>
-            <a
-              href="mailto:hello@karunaworks.id"
-              className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
-            >
-              contact: hello@karunaworks.id
-            </a>
-          </div>
+          <a
+            href="mailto:hello@karunaworks.id"
+            className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
+          >
+            contact: hello@karunaworks.id
+          </a>
         </footer>
       </main>
     </div>
