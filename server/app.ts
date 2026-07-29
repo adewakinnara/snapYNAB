@@ -1,8 +1,8 @@
 import cors from 'cors';
 import express from 'express';
 import multer from 'multer';
-import { parseFiles } from '../src/services/parser/pipeline';
-import { transactionsToCsv } from '../src/services/csv/exportCsv';
+import { parseFiles } from '../src/services/parser/pipeline.js';
+import { transactionsToCsv } from '../src/services/csv/exportCsv.js';
 
 const upload = multer({
   storage: multer.memoryStorage(),

@@ -1,8 +1,8 @@
 import type { BankParser, ParserResult, Transaction } from '../../types/transaction';
-import { parseAmount } from '../../utils/amount';
-import { normalizeDate } from '../../utils/date';
-import { keywordScore, parseByLineRules } from '../common';
-import { transactionSchema } from '../../services/parser/validation';
+import { parseAmount } from '../../utils/amount.js';
+import { normalizeDate } from '../../utils/date.js';
+import { keywordScore, parseByLineRules } from '../common.js';
+import { transactionSchema } from '../../services/parser/validation.js';
 
 const rules = [
   {

@@ -1,10 +1,10 @@
 import type { BankParser, ParserResult } from '../types/transaction';
-import { parser as bca } from './bca';
-import { parser as bni } from './bni';
-import { parser as bri } from './bri';
-import { parser as dbs } from './dbs';
-import { parser as seabank } from './seabank';
-import { parser as uob } from './uob';
+import { parser as bca } from './bca/index.js';
+import { parser as bni } from './bni/index.js';
+import { parser as bri } from './bri/index.js';
+import { parser as dbs } from './dbs/index.js';
+import { parser as seabank } from './seabank/index.js';
+import { parser as uob } from './uob/index.js';
 
 export const bankParsers: BankParser[] = [dbs, uob, bca, bni, bri, seabank];
 

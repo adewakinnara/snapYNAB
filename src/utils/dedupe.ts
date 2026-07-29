@@ -1,5 +1,5 @@
 import type { Transaction } from '../types/transaction';
-import { toDateValue } from './date';
+import { toDateValue } from './date.js';
 
 export function sortAndDedupeTransactions(transactions: Transaction[]): Transaction[] {
   const seen = new Set<string>();

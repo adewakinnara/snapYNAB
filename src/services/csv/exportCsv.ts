@@ -1,6 +1,6 @@
 import Papa from 'papaparse';
 import type { Transaction } from '../../types/transaction';
-import { formatAmountForCsv } from '../../utils/amount';
+import { formatAmountForCsv } from '../../utils/amount.js';
 
 export function transactionsToCsv(transactions: Transaction[]): string {
   return Papa.unparse(

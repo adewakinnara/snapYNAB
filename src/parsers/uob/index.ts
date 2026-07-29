@@ -1,5 +1,5 @@
 import type { BankParser } from '../../types/transaction';
-import { keywordScore, parseByLineRules } from '../common';
+import { keywordScore, parseByLineRules } from '../common.js';
 
 const rules = [
   {

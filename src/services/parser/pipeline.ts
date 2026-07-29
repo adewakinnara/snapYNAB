@@ -1,8 +1,8 @@
-import { parseStatementText } from '../../parsers';
+import { parseStatementText } from '../../parsers/index.js';
 import type { ParsedFileResult, ParseIssue, Transaction } from '../../types/transaction';
-import { sortAndDedupeTransactions } from '../../utils/dedupe';
-import { extractPdfText } from '../pdf/extractText';
-import { recognizeStatementImage } from '../ocr/recognize';
+import { sortAndDedupeTransactions } from '../../utils/dedupe.js';
+import { extractPdfText } from '../pdf/extractText.js';
+import { recognizeStatementImage } from '../ocr/recognize.js';
 
 export interface PipelineFile {
   buffer: Buffer;

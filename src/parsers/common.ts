@@ -1,7 +1,7 @@
 import type { ParseIssue, ParserResult, SupportedBank, Transaction } from '../types/transaction';
-import { parseAmount } from '../utils/amount';
-import { normalizeDate } from '../utils/date';
-import { transactionSchema } from '../services/parser/validation';
+import { parseAmount } from '../utils/amount.js';
+import { normalizeDate } from '../utils/date.js';
+import { transactionSchema } from '../services/parser/validation.js';
 
 export interface LineRule {
   pattern: RegExp;

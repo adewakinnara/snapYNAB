@@ -1,5 +1,5 @@
 import { createWorker } from 'tesseract.js';
-import { preprocessImage } from './preprocess';
+import { preprocessImage } from './preprocess.js';
 
 export interface OcrResult {
   text: string;

@@ -28,9 +28,17 @@ export function App() {
         )}
         <UploadArea onFiles={parseFiles} isParsing={isParsing} />
         <footer className="mt-auto bg-surface-container-lowest">
-          <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between px-space-lg py-space-md md:flex-row">
+          <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-space-xs px-space-lg py-space-md md:flex-row">
             <div className="font-headline-md text-headline-md text-primary">SnapYNAB</div>
             <div className="font-label-md text-label-md text-on-surface-variant">© 2024 SnapYNAB. Not affiliated with You Need A Budget.</div>
+            <a
+              href="https://karunaworks.id"
+              target="_blank"
+              rel="noreferrer"
+              className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
+            >
+              Made with ❤️ by karunaworks.id
+            </a>
           </div>
         </footer>
       </div>
@@ -62,9 +70,17 @@ export function App() {
         ) : (
           <CompletionScreen transactions={transactions} onReset={reset} />
         )}
-        <footer className="flex w-full flex-col items-center justify-between border-t border-outline-variant/30 bg-surface-container-lowest px-space-lg py-space-md md:flex-row">
+        <footer className="flex w-full flex-col items-center justify-between gap-space-xs border-t border-outline-variant/30 bg-surface-container-lowest px-space-lg py-space-md md:flex-row">
           <span className="font-label-md text-label-md text-on-surface-variant">© 2024 SnapYNAB. Not affiliated with You Need A Budget.</span>
           <span className="font-label-md text-label-md text-on-surface-variant">Privacy Policy&nbsp;&nbsp;&nbsp; Terms of Service&nbsp;&nbsp;&nbsp; API Docs</span>
+          <a
+            href="https://karunaworks.id"
+            target="_blank"
+            rel="noreferrer"
+            className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
+          >
+            Made with ❤️ by karunaworks.id
+          </a>
         </footer>
       </main>
     </div>
