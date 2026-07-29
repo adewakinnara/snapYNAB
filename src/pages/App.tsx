@@ -13,12 +13,7 @@ export function App() {
       <div className="min-h-screen bg-background text-on-background antialiased">
         <header className="sticky top-0 z-50 bg-surface-container-lowest">
           <div className="mx-auto flex h-row-height w-full max-w-7xl items-center justify-between px-space-lg">
-            <div className="font-headline-md text-headline-md font-bold text-primary">SnapYNAB</div>
-            <nav className="hidden items-center gap-6 font-body-md text-body-md md:flex">
-              <span className="text-on-surface-variant">How it Works</span>
-              <span className="text-on-surface-variant">Pricing</span>
-              <span className="text-on-surface-variant">Support</span>
-            </nav>
+            <div className="font-headline-md text-headline-md font-bold text-primary">snapYNAB</div>
           </div>
         </header>
         {error && (
@@ -28,17 +23,30 @@ export function App() {
         )}
         <UploadArea onFiles={parseFiles} isParsing={isParsing} />
         <footer className="mt-auto bg-surface-container-lowest">
-          <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-space-xs px-space-lg py-space-md md:flex-row">
-            <div className="font-headline-md text-headline-md text-primary">SnapYNAB</div>
-            <div className="font-label-md text-label-md text-on-surface-variant">© 2024 SnapYNAB. Not affiliated with You Need A Budget.</div>
-            <a
-              href="https://karunaworks.id"
-              target="_blank"
-              rel="noreferrer"
-              className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
-            >
-              Made with ❤️ by karunaworks.id
-            </a>
+          <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-space-xs px-space-lg py-space-md">
+            <div className="font-label-md text-label-md text-on-surface-variant">
+              © 2026 snapYNAB. Not affiliated with{' '}
+              <a href="https://www.ynab.com/" target="_blank" rel="noreferrer" className="hover:text-primary">
+                You Need A Budget
+              </a>
+              .
+            </div>
+            <div className="flex w-full flex-col items-center justify-between gap-space-xs md:flex-row">
+              <a
+                href="https://karunaworks.id"
+                target="_blank"
+                rel="noreferrer"
+                className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
+              >
+                made with ❤️ by karunaworks.id
+              </a>
+              <a
+                href="mailto:hello@karunaworks.id"
+                className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
+              >
+                contact: hello@karunaworks.id
+              </a>
+            </div>
           </div>
         </footer>
       </div>
@@ -70,17 +78,30 @@ export function App() {
         ) : (
           <CompletionScreen transactions={transactions} onReset={reset} />
         )}
-        <footer className="flex w-full flex-col items-center justify-between gap-space-xs border-t border-outline-variant/30 bg-surface-container-lowest px-space-lg py-space-md md:flex-row">
-          <span className="font-label-md text-label-md text-on-surface-variant">© 2024 SnapYNAB. Not affiliated with You Need A Budget.</span>
-          <span className="font-label-md text-label-md text-on-surface-variant">Privacy Policy&nbsp;&nbsp;&nbsp; Terms of Service&nbsp;&nbsp;&nbsp; API Docs</span>
-          <a
-            href="https://karunaworks.id"
-            target="_blank"
-            rel="noreferrer"
-            className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
-          >
-            Made with ❤️ by karunaworks.id
-          </a>
+        <footer className="flex w-full flex-col items-center gap-space-xs border-t border-outline-variant/30 bg-surface-container-lowest px-space-lg py-space-md">
+          <span className="font-label-md text-label-md text-on-surface-variant">
+            © 2026 snapYNAB. Not affiliated with{' '}
+            <a href="https://www.ynab.com/" target="_blank" rel="noreferrer" className="hover:text-primary">
+              You Need A Budget
+            </a>
+            .
+          </span>
+          <div className="flex w-full flex-col items-center justify-between gap-space-xs md:flex-row">
+            <a
+              href="https://karunaworks.id"
+              target="_blank"
+              rel="noreferrer"
+              className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
+            >
+              made with ❤️ by karunaworks.id
+            </a>
+            <a
+              href="mailto:hello@karunaworks.id"
+              className="font-label-md text-label-md text-on-surface-variant hover:text-primary"
+            >
+              contact: hello@karunaworks.id
+            </a>
+          </div>
         </footer>
       </main>
     </div>
