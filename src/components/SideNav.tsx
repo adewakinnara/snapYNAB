@@ -16,7 +16,7 @@ export function SideNav({ step, onReset }: SideNavProps) {
   return (
     <aside className="fixed left-0 top-0 z-20 hidden h-full w-sidebar-width flex-col border-r border-outline-variant bg-surface-dim md:flex">
       <div className="border-b border-outline-variant/30 p-space-lg">
-        <h1 className="font-headline-md text-headline-md text-on-surface">SnapYNAB</h1>
+        <h1 className="font-headline-md text-headline-md text-on-surface">snapYNAB</h1>
         <p className="mt-1 font-label-md text-label-md text-on-surface-variant">Conversion Pipeline</p>
       </div>
       <nav className="flex-1 space-y-space-sm px-space-md py-space-md">
