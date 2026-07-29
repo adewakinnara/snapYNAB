@@ -10,3 +10,4 @@ dist-server
 .vercel
 .env*
 .claude/
+test-files/
