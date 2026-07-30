@@ -84,7 +84,7 @@ export function ReviewTable({ transactions, onContinue }: ReviewTableProps) {
           <table className="w-full min-w-[900px] border-collapse text-left">
             <thead className="sticky top-0 z-10 bg-surface-container-low shadow-sm">
               <tr>
-                {['Date', 'Payee', 'Memo', 'Outflow', 'Inflow', ''].map((header) => (
+                {['Date', 'Memo', 'Outflow', 'Inflow', ''].map((header) => (
                   <th key={header} className="border-b border-outline-variant p-space-sm font-label-md text-label-md text-on-surface-variant">
                     {header}
                   </th>
@@ -101,12 +101,11 @@ export function ReviewTable({ transactions, onContinue }: ReviewTableProps) {
                     <Cell value={transaction.description} onChange={(description) => updateTransaction(transaction.id!, { description })} wide />
                   </td>
                   <td className="p-space-sm text-right">
-                    <AmountCell value={transaction.incoming} onChange={(incoming) => updateTransaction(transaction.id!, { incoming })} positive />
-                  </td>
-                  <td className="p-space-sm text-right">
                     <AmountCell value={transaction.outgoing} onChange={(outgoing) => updateTransaction(transaction.id!, { outgoing })} />
                   </td>
-                  <td className="p-space-sm text-on-surface-variant">{transaction.bank}</td>
+                  <td className="p-space-sm text-right">
+                    <AmountCell value={transaction.incoming} onChange={(incoming) => updateTransaction(transaction.id!, { incoming })} positive />
+                  </td>
                   <td className="p-space-sm text-right">
                     <button className="text-on-surface-variant transition-colors hover:text-error" onClick={() => deleteTransaction(transaction.id!)}>
                       <Trash2 size={16} />
