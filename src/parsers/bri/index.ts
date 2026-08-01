@@ -16,7 +16,7 @@ export const parser: BankParser = {
   bank: 'BRI',
   detect(text) {
     return keywordScore(text, [
-      ['BRI', 90],
+      [/\bBRI\b/i, 90],
       ['Bank Rakyat Indonesia', 70],
       ['BRImo', 20],
       ['Mutasi Rekening', 15]

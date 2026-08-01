@@ -16,7 +16,7 @@ export const parser: BankParser = {
   bank: 'BNI',
   detect(text) {
     return keywordScore(text, [
-      ['BNI', 90],
+      [/\bBNI\b/i, 90],
       ['Bank Negara Indonesia', 60],
       ['Mutasi Transaksi', 20],
       ['Rekening Tabungan', 10]
