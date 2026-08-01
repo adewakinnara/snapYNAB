@@ -20,7 +20,7 @@ export const parser: BankParser = {
   detect(text) {
     return keywordScore(text, [
       ['digibank', 100],
-      ['DBS', 80],
+      [/\bDBS\b/i, 80],
       ['PT Bank DBS Indonesia', 60],
       ['Transaction History', 20]
     ]);

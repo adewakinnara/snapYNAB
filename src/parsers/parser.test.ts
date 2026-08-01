@@ -77,4 +77,29 @@ describe('bank parser registry', () => {
     expect(result.issues).toHaveLength(1);
     expect(result.issues[0].message).toMatch(/assumed outgoing/);
   });
+
+  it('parses UOB TMRW card statement OCR layout (transaction date + posting date + description + amount)', () => {
+    const result = parseStatementText(`
+      Tanggal Tanggal Rincian Transaksi Anda Jumlah
+      Transaksi Pembukuan (Rp)
+      19-06-2026 22-06-2026 GOPAYID DKI JAKARTA ID 68.500
+      05-07-2026 06-07-2026 PEMBAYARAN TAGIHAN CC 3.331.768 CR
+    `);
+
+    expect(result.bank).toBe('UOB');
+    expect(result.transactions).toEqual([
+      expect.objectContaining({ date: '19/06/2026', description: 'GOPAYID DKI JAKARTA ID', incoming: null, outgoing: 68500 }),
+      expect.objectContaining({ date: '05/07/2026', description: 'PEMBAYARAN TAGIHAN CC', incoming: 3331768, outgoing: null })
+    ]);
+  });
+
+  it('does not misdetect UOB statements as BNI when a merchant name happens to contain "BNI"', () => {
+    const parser = detectBank(`
+      Rincian Transaksi Anda
+      18-07-2026 20-07-2026 QRIS-TOMORO BNI SPBU LENTENGA ID 76.000
+      TOTAL TAGIHAN BULAN INI 3.674.823
+    `);
+
+    expect(parser?.bank).toBe('UOB');
+  });
 });

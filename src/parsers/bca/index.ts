@@ -16,7 +16,7 @@ export const parser: BankParser = {
   bank: 'BCA',
   detect(text) {
     return keywordScore(text, [
-      ['BCA', 80],
+      [/\bBCA\b/i, 80],
       ['Mutasi Rekening', 25],
       ['KlikBCA', 20],
       ['Saldo', 10]
